@@ -52,7 +52,11 @@ sauvera pas le jeu.
 - Salles, codes, lobby minimal.
 - Snapshots 15 Hz, interpolation, prédiction du vaisseau local.
 - Serveur autoritaire, validation des inputs.
-- Mode Purist : Glider, phase uniquement (pas de dash), tir, tutoriel.
+- Mode Purist : vrai glider, virage par **fin de 3 cellules** (pas de re-seed,
+  pas de tir artificiel), tutoriel dédié.
+- UI de virage Purist : fantôme de fin, fenêtre de phase, retour visuel.
+- Recettes de virage pour les quatre caps et les deux sens (rotation/miroir
+  de la recette validée).
 - Équipes 2v2, friendly fire off.
 - Tests : deux clients bots, aucune divergence, reconnexion simple.
 - Outil `tools/bot.py` pour remplir les salles.

@@ -88,6 +88,8 @@ recommencer. Voir `clients/desktop/README.md`.
 - [Game design](docs/GAME_DESIGN.md) — boucle de jeu, modes, chiffres, feel.
 - [Architecture](docs/ARCHITECTURE.md) — serveur, clients, réseau, déploiement.
 - [Protocole](docs/PROTOCOL.md) — messages binaires et snapshots.
+- [Pilotage d'un vrai glider](docs/GLIDER_STEERING.md) — recette de virage
+  Purist validée avec le moteur C.
 - [Steam, web et rémunération](docs/STEAM_WEB.md) — distribution, monétisation,
   fiscalité, RGPD, checklist de lancement.
 - [Roadmap](docs/ROADMAP.md) — jalons M0 à M5 et critères de sortie.

@@ -23,7 +23,8 @@
 
 - Les structures construites bloquent le **déplacement et les tirs**. Une
   variante future (grille/portail) ne bloquera que les tirs.
-- Le mode **Purist n'a pas de dash** : la mobilité vient uniquement de la phase.
+- Le mode **Purist n'a pas de dash** : la mobilité vient uniquement des virages
+  cellulaires (fin de 3 cellules).
 - La **caméra est au choix** du joueur : suivi du vaisseau ou vue d'ensemble.
 
 ## 2. Pitch
@@ -89,31 +90,42 @@ Le vaisseau est un pattern 5×5 piloté librement, case par case.
   pas les structures.
 - C'est le mode de référence pour l'onboarding et le mode compétitif.
 
-### 5.2 Purist — mode expert
+### 5.2 Purist — mode expert, très proche du Jeu de la Vie
 
-Le joueur incarne un vrai vaisseau Life qui avance tout seul. On ne dirige plus
-une position : on choisit un cap et un timing.
+Le joueur incarne un **vrai glider** (5 cellules). Il avance automatiquement à
+c/4 ; il n'y a ni déplacement libre, ni re-seed, ni téléportation. Toutes les
+actions sont des cellules posées dans la grille, et B3/S23 fait le reste.
 
 | Action | Desktop | Web / tactile |
 |---|---|---|
 | Avancer | automatique | automatique |
-| Tourner (phase) | A / D | boutons gauche / droite |
-| Tir | Espace / clic | bouton Tir |
-| Compétence | E | bouton capacité |
+| Choisir le sens du virage | A / D | boutons gauche / droite |
+| Poser la fin de virage | clic sur le fantôme | tap sur le fantôme |
+| Construire un motif | clic droit | bouton Construction |
 
-- Vaisseaux disponibles : **Glider** (diagonale, c/4) et **LWSS** (horizontal,
-  c/2). MWSS/HWSS déblocables plus tard.
-- La phase (changement de cap) re-seed le vaisseau 2 cases sur le côté, coûte
-  10 énergie et a 1,8 s de recharge. Un virage trop tardif rate la cible.
-- **Pas de dash en Purist** : toute la mobilité passe par la phase. C'est ce qui
-  distingue le mode de l'Arcade.
-- Le tir part dans l'axe du vaisseau (ou à 45° avec la visée souris).
-- Vitesse identique à celle des projectiles pour le Glider : on tire des
-  « rails » de gliders qui avancent avec soi.
-- Le mode Purist est volontairement plus difficile : objectif de maîtrise, pas
-  d'accessibilité immédiate. Il a son propre tutoriel et son propre classement.
+- **Virage par fin de 3 cellules** : le jeu affiche un fantôme en L à l'endroit
+  exact où poser la fin pendant la fenêtre valide. Si le timing et la position
+  sont bons, le glider repart à 90° en 2 générations, sans débris. Une erreur
+  peut le tuer, le dévier ou laisser du chaos. Voir
+  `docs/GLIDER_STEERING.md` pour la recette validée avec le moteur C.
+- **Pourquoi 3 cellules et pas une** : une cellule seule, un domino ou un bloc
+  ne produisent pas de virage propre dans nos tests. Le L de 3 cellules est le
+  plus petit motif trouvé ; c'est déjà très proche de Life, et le joueur pose
+  des cellules réelles.
+- **Pas de tir artificiel** : les projectiles sont de vrais gliders, produits
+  par des guns construits (Gosper) ou par des collisions. L'Arcade reste le
+  mode shooter ; le Purist est le mode « vrai Life ».
+- **Pas de dash** : la mobilité vient uniquement des virages cellulaires.
+- Vaisseaux : **Glider** au lancement ; LWSS (horizontal) plus tard, avec ses
+  propres recettes de virage.
+- Le mode Purist a son propre tutoriel, son propre classement et ses formats
+  (duel de gliders, course, survie, combat de guns).
 
 ## 6. Combat
+
+> Les chiffres de cette section décrivent l'**Arcade**. En **Purist**, il n'y a
+> pas de PV ni de projectiles artificiels : les motifs réels se heurtent, se
+> dévient ou s'annihilent selon B3/S23. Les guns produisent de vrais gliders.
 
 ### 6.1 Vaisseau
 
@@ -376,3 +388,4 @@ Objectif : un jeu **satisfaisant** avant d'être profond.
 5. Règles B/S alternatives en salle privée (B36/S23, HighLife) ?
 6. Comptes dès la bêta ou invités jusqu'au lancement ?
 7. Quelles structures ne bloquent que les tirs (grille, portail) ?
+8. Fenêtre de virage Purist : une génération (experte) ou deux (accessible) ?

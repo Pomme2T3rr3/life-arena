@@ -92,10 +92,12 @@ SUDDEN_DEATH_DAMAGE_PER_S = 20.0
 POWERUP_INTERVAL_S = 45.0
 POWERUP_ANNOUNCE_S = 5.0
 
-# Purist mode: the only way to change direction is a short lateral re-seed.
-PHASE_COOLDOWN_S = 1.8
-PHASE_COST = 10
-PURIST_TURN_CELLS = 2
+# Purist mode: steering uses a 3-cell L fin placed at a precise generation.
+# Coordinates are relative to a south-east glider anchored at its phase-0
+# bounding box; rotate/mirror for the other headings and turn directions.
+TURN_COOLDOWN_S = 2.0
+TURN_COST = 10
+GLIDER_FIN_TURN = ((2, 3), (3, 2), (3, 3))
 
 
 @dataclass(frozen=True)

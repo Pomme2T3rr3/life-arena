@@ -41,6 +41,45 @@ Steam prélève sa part et gère la TVA sur les ventes Steam. Pour le web, il fa
 un **merchant of record** (Paddle, Stripe Tax, etc.) ou gérer la TVA soi-même :
 ce n'est pas un détail. Un jeu à 10 € ne rapporte pas 10 €.
 
+## 1 bis. Combien coûte réellement une sortie Steam ?
+
+### Coûts directs
+
+| Poste | Minimum (tout seul) | Réaliste (sortie propre) |
+|---|---|---|
+| Steam Direct | ~100 $ (frais par app, à vérifier) | ~100 $ |
+| Société / comptable | 0 € (micro-entreprise, DIY) | 500–1 500 €/an |
+| Juridique (EULA, CGV, confidentialité) | 0 € (modèles à adapter) | 500–2 000 € |
+| Recherche de marque | 0 € (recherche web) | 250–1 000 € |
+| Art / audio / musique | 0 € (solo, CC0) | 500–3 000 € |
+| Hébergement serveur | 0–10 €/mois (petit VPS) | 20–100 €/mois |
+| Nom de domaine | 10–20 €/an | 10–20 €/an |
+| Marketing | 0 € | 500–5 000 € |
+| **Total initial** | **~150–300 €** | **1 000–5 000 €+** |
+
+Le **temps** est le vrai coût : une démo solo peut prendre 2–3 mois à temps
+partiel ; le multi, le web et le polish ajoutent plusieurs mois. À 10 €, Steam
+laisse environ 7 € par vente ; il faut ~15 ventes pour rembourser les 100 $ de
+Steam Direct, et ~150 ventes pour ~1 000 € avant impôt.
+
+### Coûts récurrents
+
+- Serveur web : 10–100 €/mois au début, davantage si la démo gratuite attire.
+- Support, mises à jour, modération, comptabilité.
+- Un serveur de démo gratuit peut coûter plus cher que Steam : prévoir un
+  plafond mensuel, une file d'attente ou une limite de salles.
+
+### Verdict
+
+- **Steam seul n'est pas cher** : ~100 $ + ~0–300 € si tu fais tout toi-même.
+- Une sortie « propre » (art, juridique, marketing) coûte plutôt
+  **1 000–3 000 €** hors temps.
+- Si ton budget est très serré, ne paie pas Steam tout de suite : publie une
+  **démo web / itch.io gratuite**, construis une communauté et des wishlists,
+  et garde les 100 $ pour quand le jeu est prêt.
+- Ne dépense pas en trailer/art avant d'avoir validé que le Purist et l'Arcade
+  sont amusants.
+
 ## 2. Spécifique à Steam
 
 - **Steamworks** : compte partenaire, contrat, informations fiscales et

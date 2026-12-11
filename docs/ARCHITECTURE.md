@@ -58,9 +58,9 @@ devient un problème, on déplace les salles dans des threads/processus dédiés
 
 1. **Inputs** : appliquer la dernière intention de chaque joueur (mouvement,
    visée, tir, construction, compétence).
-2. **Vaisseaux** : déplacement sur la grille, dash (Arcade) ou phase (Purist),
-   écriture de la traînée dans le monde, collisions avec les structures
-   (blocage + dégâts) et vaisseau-vaisseau.
+2. **Vaisseaux** : déplacement sur la grille, dash (Arcade) ou virage cellulaire
+   (Purist), écriture de la traînée dans le monde, collisions avec les
+   structures (blocage + dégâts) et vaisseau-vaisseau.
 3. **Projectiles** : avance le long de la diagonale, collisions avec vaisseaux
    et structures, expiration.
 4. **Structures** : apparition, dégâts, effondrement, tourelles.
