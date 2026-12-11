@@ -44,6 +44,7 @@ from life_arena.protocol import (  # noqa: E402
     Input,
     Phase,
 )
+from life_arena.purist import PuristMatch  # noqa: E402
 from life_arena.simulation import Match, aim_for_vector  # noqa: E402
 
 WINDOW_W = 1280
@@ -93,6 +94,7 @@ def palette() -> list[tuple[int, int, int]]:
 class Game:
     def __init__(self, args: argparse.Namespace) -> None:
         self.args = args
+        self.mode = args.mode
         self.width = args.width
         self.height = args.height
         self.zoom = args.zoom
@@ -124,7 +126,7 @@ class Game:
         self.life_scaled = None
         self.life_tick = -1
         self.life_zoom = -1.0
-        self.match: Match | None = None
+        self.match: Match | PuristMatch | None = None
         self.human = None
         self.new_match()
 
@@ -133,27 +135,42 @@ class Game:
     def new_match(self) -> None:
         if self.match is not None:
             self.match.close()
-        players = max(2, self.args.bots + 1)
-        cfg = config.MatchConfig.for_players(
-            players, duration_s=self.args.duration
-        )
-        self.match = Match(
-            cfg,
-            seed=self.args.seed,
-            countdown_s=self.args.countdown,
-        )
-        self.human = self.match.add_player("You")
-        self.match.add_bots(self.args.bots)
         self.sequence = 0
         self.feed.clear()
-        self.snapshot = self.match.snapshot()
-        self.life_surface = None
-        self.life_scaled = None
-        self.life_tick = -1
         self.paused = False
         self.build_click = False
         self._accumulator = 0.0
         self.overview = self.args.overview
+        self.life_surface = None
+        self.life_scaled = None
+        self.life_tick = -1
+
+        if self.mode == "purist":
+            cfg = config.MatchConfig.for_players(
+                2,
+                pilot_mode=config.PilotMode.PURIST,
+                duration_s=self.args.duration,
+            )
+            self.match = PuristMatch(
+                cfg,
+                seed=self.args.seed,
+                countdown_s=self.args.countdown,
+            )
+            self.human = self.match.add_player("You")
+        else:
+            players = max(2, self.args.bots + 1)
+            cfg = config.MatchConfig.for_players(
+                players, duration_s=self.args.duration
+            )
+            self.match = Match(
+                cfg,
+                seed=self.args.seed,
+                countdown_s=self.args.countdown,
+            )
+            self.human = self.match.add_player("You")
+            self.match.add_bots(self.args.bots)
+
+        self.snapshot = self.match.snapshot()
         self.last_human_center = (
             self.match.arena_width / 2.0,
             self.match.arena_height / 2.0,
@@ -282,8 +299,11 @@ class Game:
         step = 1.0 / config.TICK_HZ
         steps = 0
         while accumulator >= step and steps < 5:
-            self.match.apply_input(self.human.id, self.make_input())
-            self.match.tick()
+            if self.mode == "purist":
+                self.match.tick()
+            else:
+                self.match.apply_input(self.human.id, self.make_input())
+                self.match.tick()
             for event in self.match.pop_events():
                 if event.text:
                     self.feed.append([event.text, 6.0])
@@ -323,6 +343,25 @@ class Game:
 
     def draw_entity(self, entity, snapshot) -> None:
         color = player_color(entity.owner) if entity.owner != 255 else MUTED
+        if entity.kind == int(EntityKind.SHIP) and self.mode == "purist":
+            cx = int(entity.x * self.cam_zoom - self.cam_x)
+            cy = int(entity.y * self.cam_zoom - self.cam_y)
+            radius = int(max(10, self.cam_zoom * 4.0))
+            pygame.draw.circle(self.screen, ACCENT, (cx, cy), radius, 2)
+            direction = (1, 1)
+            if self.match is not None and getattr(self.match, "glider", None):
+                direction = self.match.glider.direction
+            pygame.draw.line(
+                self.screen,
+                ACCENT,
+                (cx, cy),
+                (
+                    cx + int(direction[0] * radius * 1.4),
+                    cy + int(direction[1] * radius * 1.4),
+                ),
+                2,
+            )
+            return
         if entity.kind == int(EntityKind.SHIP):
             shape = config.PATTERNS.get(entity.shape, ())
             pattern_w, pattern_h = config.pattern_size(shape)
@@ -411,6 +450,8 @@ class Game:
             )
 
     def draw_build_preview(self, snapshot) -> None:
+        if self.mode != "arcade":
+            return
         human = self.human
         if human is None or human.ship is None or self.match is None:
             return
@@ -457,7 +498,23 @@ class Game:
             ),
         )
 
+    def draw_purist_ghost(self) -> None:
+        if self.mode != "purist" or self.match is None:
+            return
+        cells = self.match.ghost_cells()
+        if not cells:
+            return
+        size = max(1, int(self.cam_zoom))
+        for x, y in cells:
+            rx = int(x * self.cam_zoom - self.cam_x)
+            ry = int(y * self.cam_zoom - self.cam_y)
+            pygame.draw.rect(self.screen, (34, 94, 80), (rx, ry, size, size))
+            pygame.draw.rect(self.screen, ACCENT, (rx, ry, size, size), 1)
+
     def draw_hud(self, snapshot) -> None:
+        if self.mode == "purist":
+            self.draw_purist_hud(snapshot)
+            return
         human = next(
             (p for p in snapshot.players if p.id == 0), None
         )
@@ -626,6 +683,181 @@ class Game:
                 self.font_small,
             )
 
+    def draw_purist_hud(self, snapshot) -> None:
+        match = self.match
+        if match is None:
+            return
+        player = snapshot.players[0] if snapshot.players else None
+        alive = match.glider is not None and match.glider.alive
+
+        panel = pygame.Surface((390, 136), pygame.SRCALPHA)
+        panel.fill(PANEL)
+        self.screen.blit(panel, (16, 16))
+        self.text("PURIST — REAL GLIDER", 28, 24, ACCENT, self.font)
+        self.text(
+            "DIR %s   PHASE %d/4   TURNS %d"
+            % (match.direction_name(), match.glider_phase() + 1,
+               match.turns),
+            28,
+            52,
+            TEXT,
+            self.font_small,
+        )
+        self.text("TURN", 28, 78, MUTED, self.font_small)
+        energy_ratio = max(
+            0.0, min(1.0, match.energy / config.ENERGY_MAX)
+        )
+        pygame.draw.rect(self.screen, (22, 36, 48), (78, 79, 310, 12))
+        pygame.draw.rect(
+            self.screen,
+            (86, 196, 255),
+            (78, 79, int(310 * energy_ratio), 12),
+        )
+        if not alive:
+            status = "GLIDER LOST — RESPAWNING"
+            status_color = DANGER
+        elif match.pending_side is not None:
+            status = "TURN QUEUED"
+            status_color = ACCENT
+        elif match.cooldown_ticks > 0:
+            status = "COOLDOWN %.1fs" % (
+                match.cooldown_ticks / config.TICK_HZ
+            )
+            status_color = MUTED
+        elif match.energy < config.TURN_COST:
+            status = "LOW ENERGY"
+            status_color = DANGER
+        else:
+            status = "TURN READY  [D / E]"
+            status_color = ACCENT
+        self.text(status, 28, 102, status_color, self.font_small)
+        if player is not None and player.respawn_ms > 0:
+            self.text(
+                "RESPAWN %.1fs" % (player.respawn_ms / 1000.0),
+                28,
+                124,
+                DANGER,
+                self.font_small,
+            )
+
+        seconds = snapshot.time_left_ms // 1000
+        timer = "%02d:%02d" % (seconds // 60, seconds % 60)
+        timer_surface = self.font_big.render(timer, True, TEXT)
+        self.screen.blit(
+            timer_surface,
+            (self.width // 2 - timer_surface.get_width() // 2, 18),
+        )
+
+        feed_y = 150
+        for text, ttl in self.feed[-5:]:
+            self.text(
+                str(text),
+                20,
+                feed_y,
+                TEXT if ttl > 2.0 else MUTED,
+                self.font_small,
+            )
+            feed_y += 20
+
+        if snapshot.phase == int(Phase.COUNTDOWN):
+            remaining = max(
+                1, math.ceil(match.countdown_ticks / config.TICK_HZ)
+            )
+            label = self.font_big.render(
+                "GET READY  %d" % remaining, True, ACCENT
+            )
+            self.screen.blit(
+                label,
+                (
+                    self.width // 2 - label.get_width() // 2,
+                    self.height // 2 - 40,
+                ),
+            )
+        elif snapshot.phase == int(Phase.FINISHED):
+            overlay = pygame.Surface(
+                (self.width, self.height), pygame.SRCALPHA
+            )
+            overlay.fill((0, 0, 0, 170))
+            self.screen.blit(overlay, (0, 0))
+            title = self.font_big.render("FLIGHT OVER", True, TEXT)
+            self.screen.blit(
+                title,
+                (self.width // 2 - title.get_width() // 2, 250),
+            )
+            line = self.font.render(
+                "Turns completed: %d" % match.turns, True, ACCENT
+            )
+            self.screen.blit(
+                line,
+                (self.width // 2 - line.get_width() // 2, 330),
+            )
+            hint = self.font.render(
+                "Press R to fly again", True, TEXT
+            )
+            self.screen.blit(
+                hint,
+                (self.width // 2 - hint.get_width() // 2, 380),
+            )
+
+        if self.paused:
+            overlay = pygame.Surface(
+                (self.width, self.height), pygame.SRCALPHA
+            )
+            overlay.fill((0, 0, 0, 140))
+            self.screen.blit(overlay, (0, 0))
+            label = self.font_big.render("PAUSED", True, TEXT)
+            self.screen.blit(
+                label,
+                (
+                    self.width // 2 - label.get_width() // 2,
+                    self.height // 2 - 40,
+                ),
+            )
+
+        if self.show_help and self.elapsed < self.help_until:
+            help_panel = pygame.Surface((520, 112), pygame.SRCALPHA)
+            help_panel.fill((0, 0, 0, 170))
+            self.screen.blit(
+                help_panel, (self.width - 540, self.height - 132)
+            )
+            self.text(
+                "PURIST M1 — vous êtes un vrai glider.",
+                self.width - 524,
+                self.height - 122,
+                TEXT,
+                self.font_small,
+            )
+            self.text(
+                "D/E quand TURN READY : le jeu pose une fin de 3 cellules",
+                self.width - 524,
+                self.height - 102,
+                MUTED,
+                self.font_small,
+            )
+            self.text(
+                "à la génération exacte. Bon timing = virage à 90°.",
+                self.width - 524,
+                self.height - 82,
+                MUTED,
+                self.font_small,
+            )
+            self.text(
+                "Mauvais timing = débris. Évitez les blocs.",
+                self.width - 524,
+                self.height - 62,
+                MUTED,
+                self.font_small,
+            )
+
+        self.text(
+            "D/E turn right  ·  C camera  ·  wheel zoom  ·  "
+            "P pause  ·  R restart",
+            20,
+            self.height - 24,
+            MUTED,
+            self.font_small,
+        )
+
     def draw_minimap(self, snapshot) -> None:
         mini_w = 180
         mini_h = int(mini_w * snapshot.arena_h / snapshot.arena_w)
@@ -690,7 +922,10 @@ class Game:
                 int(EntityKind.PROJECTILE),
             ):
                 self.draw_entity(entity, snapshot)
-        self.draw_build_preview(snapshot)
+        if self.mode == "arcade":
+            self.draw_build_preview(snapshot)
+        else:
+            self.draw_purist_ghost()
         pygame.draw.circle(
             self.screen,
             (255, 255, 255),
@@ -728,12 +963,17 @@ class Game:
                         self.overview = not self.overview
                         self.life_scaled = None
                         self.update_camera(self.snapshot)
-                    elif event.key in BUILD_BY_KEY:
+                    elif (self.mode == "purist"
+                          and event.key in (pygame.K_d, pygame.K_e)):
+                        if self.match is not None:
+                            self.match.queue_turn("right")
+                    elif (self.mode == "arcade"
+                          and event.key in BUILD_BY_KEY):
                         self.selected_build = BUILD_BY_KEY[event.key]
                     elif event.key == pygame.K_F1:
                         self.show_help = not self.show_help
                 elif event.type == pygame.MOUSEBUTTONDOWN:
-                    if event.button == 3:
+                    if event.button == 3 and self.mode == "arcade":
                         self.build_click = True
                     elif event.button == 4:
                         self.zoom = min(16.0, self.zoom + 0.5)
@@ -765,8 +1005,11 @@ class Game:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Life Arena desktop prototype")
+    parser.add_argument("--mode", choices=("arcade", "purist"),
+                        default="arcade",
+                        help="arcade shooter or real-glider Purist sandbox")
     parser.add_argument("--bots", type=int, default=3,
-                        help="number of bots (default: 3)")
+                        help="number of Arcade bots (default: 3)")
     parser.add_argument("--duration", type=int, default=300,
                         choices=config.DURATIONS_S)
     parser.add_argument("--seed", type=int, default=1)

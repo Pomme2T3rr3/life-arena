@@ -75,13 +75,18 @@ peut pointer vers une autre compilation avec `LIFE_LIB=/chemin/liblife.so`.
 Une fois le moteur compilé et pygame installé :
 
 ```powershell
+# Arcade : 1 humain contre 3 bots
 python clients/desktop/main.py
+
+# Purist : vrai glider, virages par fin de 3 cellules
+python clients/desktop/main.py --mode purist
 ```
 
-Un joueur humain affronte 3 bots en mode Arcade. Contrôles : ZQSD/WASD, souris
-pour viser, clic gauche pour tirer, clic droit pour construire, `1`/`2`/`3`
-pour choisir bloc/eater/graine, `C` pour la caméra, `P` pour pause, `R` pour
-recommencer. Voir `clients/desktop/README.md`.
+En Arcade, contrôle au clavier/souris (ZQSD/WASD, clic gauche pour tirer,
+clic droit pour construire, `1`/`2`/`3` pour choisir le motif). En Purist, le
+glider avance seul et `D`/`E` déclenche un virage à droite quand `TURN READY` ;
+le jeu place la fin de 3 cellules à la génération exacte. Voir
+`clients/desktop/README.md` et `docs/GLIDER_STEERING.md`.
 
 ## Documentation
 

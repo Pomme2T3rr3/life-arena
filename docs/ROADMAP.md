@@ -45,21 +45,22 @@ relancée. 60 fps sur une machine modeste.
 **Risque principal :** le plaisir. Si ce n'est pas amusant en solo, le multi ne
 sauvera pas le jeu.
 
-## M2 — Multijoueur local et mode Purist (2–3 semaines)
+## M2 — Multijoueur local et mode Purist (en cours)
 
 **Objectif :** deux à quatre joueurs sur le réseau local, deux modes.
 
-- Salles, codes, lobby minimal.
-- Snapshots 15 Hz, interpolation, prédiction du vaisseau local.
-- Serveur autoritaire, validation des inputs.
-- Mode Purist : vrai glider, virage par **fin de 3 cellules** (pas de re-seed,
-  pas de tir artificiel), tutoriel dédié.
-- UI de virage Purist : fantôme de fin, fenêtre de phase, retour visuel.
-- Recettes de virage pour les quatre caps et les deux sens (rotation/miroir
-  de la recette validée).
-- Équipes 2v2, friendly fire off.
-- Tests : deux clients bots, aucune divergence, reconnexion simple.
-- Outil `tools/bot.py` pour remplir les salles.
+- [ ] Salles, codes, lobby minimal.
+- [ ] Snapshots 15 Hz, interpolation, prédiction du vaisseau local.
+- [ ] Serveur autoritaire, validation des inputs.
+- [x] Purist solo : vrai glider, virage par fin de 3 cellules (pas de re-seed,
+  pas de tir artificiel).
+- [x] UI de virage : fantôme de fin, placement à la génération exacte, retour
+  visuel, cooldown et énergie.
+- [x] Recettes de virage pour les quatre caps (rotations, virage à droite).
+- [ ] Virages à gauche (chiralité miroir) et duel/race Purist.
+- [ ] Équipes 2v2, friendly fire off.
+- [ ] Tests réseau : deux clients bots, aucune divergence, reconnexion simple.
+- [ ] Outil `tools/bot.py` pour remplir les salles.
 
 **Critère de sortie :** partie 2v2 en LAN fluide (< 50 ms perçus), deux modes
 jouables, pas de désync.

@@ -34,3 +34,11 @@ jobs:
         run: >
           python clients/desktop/main.py
           --bots 2 --countdown 0 --frames 20 --width 800 --height 600
+
+      - name: Headless Purist smoke test
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: >
+          python clients/desktop/main.py
+          --mode purist --countdown 0 --frames 20 --width 800 --height 600
