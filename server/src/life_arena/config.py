@@ -92,6 +92,11 @@ SUDDEN_DEATH_DAMAGE_PER_S = 20.0
 POWERUP_INTERVAL_S = 45.0
 POWERUP_ANNOUNCE_S = 5.0
 
+# Purist mode: the only way to change direction is a short lateral re-seed.
+PHASE_COOLDOWN_S = 1.8
+PHASE_COST = 10
+PURIST_TURN_CELLS = 2
+
 
 @dataclass(frozen=True)
 class ShipStats:
@@ -288,6 +293,8 @@ class Buildable:
     hp: int
     shape: int
     role: str
+    blocks_movement: bool = True
+    blocks_projectiles: bool = True
 
     @property
     def cells(self) -> tuple[Cell, ...]:
@@ -310,7 +317,8 @@ BUILDABLES: tuple[Buildable, ...] = (
     Buildable("block", "Block", 10, 30, 3, "wall / glider reflector"),
     Buildable("eater", "Eater", 18, 40, 4, "absorbs gliders"),
     Buildable("wall", "Wall", 24, 60, 8, "wide barrier"),
-    Buildable("seed", "R-pentomino", 25, 20, 5, "chaos / area denial"),
+    Buildable("seed", "R-pentomino", 25, 20, 5, "chaos / area denial",
+              blocks_movement=False, blocks_projectiles=False),
     Buildable("mine", "Mine", 20, 25, 6, "proximity explosion"),
     Buildable("beacon", "Beacon", 15, 20, 7, "energy aura"),
 )

@@ -19,6 +19,13 @@
 
 **Titre de travail :** Life Arena. Le nom peut changer sans impact technique.
 
+### Décisions validées (2026-12-11)
+
+- Les structures construites bloquent le **déplacement et les tirs**. Une
+  variante future (grille/portail) ne bloquera que les tirs.
+- Le mode **Purist n'a pas de dash** : la mobilité vient uniquement de la phase.
+- La **caméra est au choix** du joueur : suivi du vaisseau ou vue d'ensemble.
+
 ## 2. Pitch
 
 La Vie est l'arène. Vous êtes un pilote de pattern : un vaisseau vivant qui se
@@ -98,6 +105,8 @@ une position : on choisit un cap et un timing.
   c/2). MWSS/HWSS déblocables plus tard.
 - La phase (changement de cap) re-seed le vaisseau 2 cases sur le côté, coûte
   10 énergie et a 1,8 s de recharge. Un virage trop tardif rate la cible.
+- **Pas de dash en Purist** : toute la mobilité passe par la phase. C'est ce qui
+  distingue le mode de l'Arcade.
 - Le tir part dans l'axe du vaisseau (ou à 45° avec la visée souris).
 - Vitesse identique à celle des projectiles pour le Glider : on tire des
   « rails » de gliders qui avancent avec soi.
@@ -148,6 +157,7 @@ Règles de collision :
 |---|---|
 | Glider | 22 |
 | Collision vaisseau-vaisseau | 10 à chacun, recul d'une case |
+| Collision vaisseau-structure | 10 au vaisseau, il est repoussé d'une case |
 | Graine / nuage instable | 8 / s au contact |
 | Mine | 60 dans un rayon de 5 cases |
 | Mur / structure qui s'effondre | 15 |
@@ -183,15 +193,21 @@ tuant ; on la dépense en tirant et en construisant.
 | Power-up ramassé | +5 |
 | Dégâts infligés | +1 par 10 PV |
 
-| Construction | Coût | PV | Rôle |
-|---|---|---|---|
-| Block (2×2) | 10 | 30 | mur, réflecteur de gliders |
-| Eater (4×4) | 18 | 40 | absorbe les gliders |
-| Wall (3 blocs) | 24 | 60 | barrière large |
-| R-pentomino (graine) | 25 | 20 | chaos, zone denial, sabotage |
-| Mine (beehive) | 20 | 25 | explose au contact |
-| Beacon (oscillateur) | 15 | 20 | aura d'énergie alliée |
+| Construction | Coût | PV | Blocage | Rôle |
+|---|---|---|---|---|
+| Block (2×2) | 10 | 30 | déplacement + tirs | mur, réflecteur de gliders |
+| Eater (4×4) | 18 | 40 | déplacement + tirs | absorbe les gliders |
+| Wall (3 blocs) | 24 | 60 | déplacement + tirs | barrière large |
+| R-pentomino (graine) | 25 | 20 | aucun | chaos, zone denial, sabotage |
+| Mine (beehive) | 20 | 25 | déplacement + tirs | explose au contact |
+| Beacon (oscillateur) | 15 | 20 | déplacement + tirs | aura d'énergie alliée |
 
+- **Blocage** : une structure construite arrête les vaisseaux et les
+  projectiles. Le blocage est porté par l'entité `Structure`, pas par les
+  cellules Life : une structure reste solide tant qu'elle a des PV, même si son
+  motif évolue. La graine est une zone de danger, pas un obstacle physique.
+- Une variante future (grille/portail) pourra ne bloquer que les tirs
+  (`blocks_movement = False`), pour créer des couloirs traversables.
 - Placement dans un rayon de **7 cases**, aligné sur la grille, avec aperçu
   fantôme et validation (pas de chevauchement de vaisseau, dans l'arène).
 - Recharge de construction : 0,3 s.
@@ -272,7 +288,8 @@ Toutes les 40–60 s, un événement global est annoncé 5 s à l'avance :
 Objectif : un jeu **satisfaisant** avant d'être profond.
 
 - **Rendu** : 60 fps, interpolation des vaisseaux et projectiles entre snapshots,
-  caméra qui suit le joueur avec un léger retard, zoom 1,0–1,5, minimap.
+  caméra au choix du joueur : suivi avec un léger retard ou vue d'ensemble,
+  zoom 1,0–1,5, minimap. Le choix est un réglage persistant, changeable à chaud.
 - **Feedback** : screen shake court (80 ms) à l'impact, hitstop de 40 ms sur un
   kill, flash blanc du vaisseau touché, particules de cellules, traînée de
   glider, chiffres de dégâts optionnels.
@@ -314,8 +331,7 @@ Objectif : un jeu **satisfaisant** avant d'être profond.
 
 - Le vaisseau 5×5 est-il trop gros pour éviter les tirs ? (réduire à 4×4)
 - 22 dégâts = 5 tirs ; trop long ou trop court ?
-- Les structures doivent-elles bloquer les déplacements ou seulement les tirs ?
-- Faut-il un dash en Purist ?
+- Quelles structures ne bloquent que les tirs (grille, portail) ?
 - L'anneau d'entropie est-il lisible ou frustrant ?
 
 ## 14. Périmètre MVP
@@ -355,9 +371,8 @@ Objectif : un jeu **satisfaisant** avant d'être profond.
 
 1. Nom définitif du jeu et du dépôt.
 2. Vaisseau Arcade : forme exacte et taille (4×4 ou 5×5).
-3. Les structures bloquent-elles le **déplacement** ou seulement les tirs ?
-4. Friendly fire partiel (graines/mines) en équipes ?
-5. Respawn à durée fixe ou par vagues ?
-6. Caméra : suivi du joueur ou vue d'ensemble avec zoom ?
-7. Règles B/S alternatives en salle privée (B36/S23, HighLife) ?
-8. Comptes dès la bêta ou invités jusqu'au lancement ?
+3. Friendly fire partiel (graines/mines) en équipes ?
+4. Respawn à durée fixe ou par vagues ?
+5. Règles B/S alternatives en salle privée (B36/S23, HighLife) ?
+6. Comptes dès la bêta ou invités jusqu'au lancement ?
+7. Quelles structures ne bloquent que les tirs (grille, portail) ?

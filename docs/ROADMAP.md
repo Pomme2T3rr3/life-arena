@@ -14,8 +14,10 @@
 - [x] Config de jeu et table des constructions.
 - [x] Pont ctypes vers `liblife` + tests moteur.
 - [x] Encodeurs/décodeurs du protocole + tests.
-- [ ] Validation du design par le commanditaire.
-- [ ] Licence MIT ajoutée au dépôt moteur et tag `engine-v1.0.0`.
+- [x] Design validé : structures bloquantes, Purist sans dash, caméra au choix.
+- [x] Licence MIT ajoutée au dépôt moteur (commit `74fdde6`).
+- [ ] Pousser le moteur, créer le tag `engine-v1.0.0` et bumper le submodule.
+- [ ] Publier `Projet_Jeu_de_la_vie` et `life-arena` sur GitHub.
 
 **Critère de sortie :** les tests serveur passent, le design est validé, le
 dépôt est publiable.
@@ -29,7 +31,8 @@ dépôt est publiable.
 - Déplacement, tir de gliders, collisions, dégâts, respawn.
 - 3 constructions : bloc, eater, graine.
 - 1 power-up : Overclock.
-- Client desktop pygame : rendu Life, caméra, HUD, kill feed.
+- Client desktop pygame : rendu Life, caméra au choix (suivi ou vue
+  d'ensemble), HUD, kill feed.
 - Tutoriel minimal et écran de fin.
 - Tests : simulation déterministe, collisions, manche complète.
 
@@ -46,7 +49,7 @@ sauvera pas le jeu.
 - Salles, codes, lobby minimal.
 - Snapshots 15 Hz, interpolation, prédiction du vaisseau local.
 - Serveur autoritaire, validation des inputs.
-- Mode Purist : Glider, phase, tir, tutoriel.
+- Mode Purist : Glider, phase uniquement (pas de dash), tir, tutoriel.
 - Équipes 2v2, friendly fire off.
 - Tests : deux clients bots, aucune divergence, reconnexion simple.
 - Outil `tools/bot.py` pour remplir les salles.
@@ -130,8 +133,7 @@ et une release GitHub contient le client desktop.
 
 ## Prochaines actions immédiates
 
-1. Valider ou corriger le game design (taille du vaisseau, structures, rythme).
-2. Ajouter `LICENSE` MIT au dépôt moteur, pousser les deux commits en attente
-   et créer le tag `engine-v1.0.0`.
-3. Bumper le submodule sur ce tag.
+1. Relire le game design et ajuster les chiffres au playtest.
+2. Pousser le moteur (3 commits) et créer le tag `engine-v1.0.0`.
+3. Bumper le submodule sur ce tag et publier `life-arena`.
 4. Implémenter la boucle de salle M1 et le premier bot.

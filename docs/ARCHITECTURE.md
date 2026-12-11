@@ -58,8 +58,9 @@ devient un problème, on déplace les salles dans des threads/processus dédiés
 
 1. **Inputs** : appliquer la dernière intention de chaque joueur (mouvement,
    visée, tir, construction, compétence).
-2. **Vaisseaux** : déplacement sur la grille, dash, écriture de la traînée dans
-   le monde, collisions vaisseau-vaisseau.
+2. **Vaisseaux** : déplacement sur la grille, dash (Arcade) ou phase (Purist),
+   écriture de la traînée dans le monde, collisions avec les structures
+   (blocage + dégâts) et vaisseau-vaisseau.
 3. **Projectiles** : avance le long de la diagonale, collisions avec vaisseaux
    et structures, expiration.
 4. **Structures** : apparition, dégâts, effondrement, tourelles.
@@ -119,7 +120,10 @@ métadonnées par cellule :
 
 - les **traînées** de vaisseau sont écrites telles quelles ;
 - les **structures** sont écrites une fois, puis évoluent ; leur propriétaire
-  est l'entité `Structure` ;
+  est l'entité `Structure`. Elles bloquent le déplacement et les projectiles
+  tant qu'elles ont des PV : le blocage est porté par l'entité, pas par les
+  cellules Life. Une future structure pourra ne bloquer que les projectiles
+  (`blocks_movement = False`) ;
 - les **graines** sont des entités avec un rayon de danger, même si leur motif
   Life évolue ;
 - les **projectiles** ne sont pas écrits dans le monde : ils sont rendus comme
@@ -197,6 +201,8 @@ clients/desktop/
   `pygame.transform.scale` en nearest-neighbor.
 - Les thèmes et réglages du bac à sable peuvent être copiés/adaptés depuis le
   dépôt moteur (MIT), mais le HUD est spécifique.
+- La caméra est un réglage : suivi du vaisseau (léger retard) ou vue
+  d'ensemble. Le zoom reste libre dans les deux cas.
 - Packaging PyInstaller one-folder, comme le bac à sable.
 
 ### 4.2 Client web
@@ -223,6 +229,8 @@ clients/web/
   Safari récents), avec fallback « snapshot non compressé » rare.
 - **Mobile** : joystick virtuel, boutons Tir/Dash/Build, plein écran,
   orientation paysage.
+- **Caméra** : même réglage que le desktop (suivi ou vue d'ensemble), mémorisé
+  dans le stockage local.
 - **Audio** : WebAudio, sons générés au prototype, assets ensuite.
 
 ### 4.3 Parité des fonctionnalités

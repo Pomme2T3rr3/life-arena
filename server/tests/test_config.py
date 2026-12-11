@@ -53,6 +53,15 @@ class BuildableTests(unittest.TestCase):
         self.assertEqual(config.pattern_size(config.BEEHIVE_CELLS), (4, 3))
         self.assertEqual(len(config.WALL_CELLS), 12)
 
+    def test_structures_block_movement_and_projectiles(self):
+        for buildable in config.BUILDABLES:
+            if buildable.key == "seed":
+                self.assertFalse(buildable.blocks_movement)
+                self.assertFalse(buildable.blocks_projectiles)
+            else:
+                self.assertTrue(buildable.blocks_movement)
+                self.assertTrue(buildable.blocks_projectiles)
+
     def test_every_shape_has_a_name(self):
         self.assertEqual(set(config.PATTERNS), set(config.SHAPE_NAMES))
 
