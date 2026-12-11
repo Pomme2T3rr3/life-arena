@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Build artefacts
+build/
+dist/
+engine/bin/
+
+# Local data and secrets
+*.log
+.env
+life_settings.json
+recordings/
+exports/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Web (the client is build-free for now)
+node_modules/
