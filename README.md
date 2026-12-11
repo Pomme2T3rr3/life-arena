@@ -1,13 +1,15 @@
 # Life Arena
 
+[![CI](https://github.com/Pomme2T3rr3/life-arena/actions/workflows/ci.yml/badge.svg)](https://github.com/Pomme2T3rr3/life-arena/actions/workflows/ci.yml)
+
 > Jeu d'arène multijoueur en temps réel construit sur le Jeu de la Vie de
-> Conway. Travail en cours : **conception + fondations (M0)**.
+> Conway. **M0 terminé** : conception, protocole et fondations publiés.
 
 Life Arena n'est pas encore jouable. Ce dépôt contient le game design,
 l'architecture, le protocole réseau et les premières briques serveur. Le
 moteur cellulaire vient du dépôt
 [Projet_Jeu_de_la_vie](https://github.com/Pomme2T3rr3/Projet_Jeu_de_la_vie),
-ajouté en submodule et épinglé sur un commit stable.
+ajouté en submodule et épinglé sur le tag `engine-v1.0.3`.
 
 ## Le concept
 
@@ -54,15 +56,15 @@ packaging/         Docker serveur, bundle desktop
 ## Démarrage
 
 ```powershell
-git clone --recurse-submodules <url-du-depot> life-arena
+git clone --recurse-submodules https://github.com/Pomme2T3rr3/life-arena.git
 cd life-arena
-
-# Tests serveur (sans dépendance externe)
-python -m unittest discover -s server/tests -v
 
 # Construire le moteur C (une fois par plateforme)
 mingw32-make -C engine all     # Windows
 make -C engine all             # Linux / macOS
+
+# Tests serveur (sans dépendance externe)
+python -m unittest discover -s server/tests -v
 ```
 
 Le pont ctypes cherche `engine/bin/liblife.{dll,so,dylib}`. En développement, on
@@ -79,8 +81,8 @@ peut pointer vers une autre compilation avec `LIFE_LIB=/chemin/liblife.so`.
 
 | Jalon | Contenu | Statut |
 |---|---|---|
-| M0 | Design, dépôt, protocole, pont moteur | **en cours** |
-| M1 | Prototype solo desktop vs bots | à venir |
+| M0 | Design, dépôt, protocole, pont moteur | **terminé** |
+| M1 | Prototype solo desktop vs bots | prochain |
 | M2 | Multijoueur LAN + mode Purist | à venir |
 | M3 | En ligne 10 joueurs, lobby, équipes | à venir |
 | M4 | Client web et mobile | à venir |
@@ -88,5 +90,5 @@ peut pointer vers une autre compilation avec `LIFE_LIB=/chemin/liblife.so`.
 
 ## Licence
 
-MIT. Le moteur devra recevoir le même fichier `LICENSE` avant la première
-release publique ; le submodule sera alors épinglé sur le tag correspondant.
+MIT. Le moteur `Projet_Jeu_de_la_vie` est public et sous la même licence ; le
+submodule est épinglé sur le tag `engine-v1.0.3`.

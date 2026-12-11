@@ -1,4 +1,8 @@
+ifeq ($(OS),Windows_NT)
 PYTHON ?= python
+else
+PYTHON ?= python3
+endif
 
 .PHONY: test test-engine test-server build-engine web
 

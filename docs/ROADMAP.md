@@ -3,7 +3,7 @@
 > Estimation pour une personne à temps partiel. Les durées sont indicatives ;
 > chaque jalon doit produire quelque chose de jouable ou de mesurable.
 
-## M0 — Conception et fondations (en cours)
+## M0 — Conception et fondations (terminé)
 
 **Objectif :** valider le concept, poser le dépôt et les contrats techniques.
 
@@ -16,11 +16,13 @@
 - [x] Encodeurs/décodeurs du protocole + tests.
 - [x] Design validé : structures bloquantes, Purist sans dash, caméra au choix.
 - [x] Licence MIT ajoutée au dépôt moteur (commit `74fdde6`).
-- [ ] Pousser le moteur, créer le tag `engine-v1.0.0` et bumper le submodule.
-- [ ] Publier `Projet_Jeu_de_la_vie` et `life-arena` sur GitHub.
+- [x] Moteur poussé et tagué `engine-v1.0.3` (CI verte : Ubuntu, Windows,
+  ASan/UBSan).
+- [x] Submodule bumpé sur `engine-v1.0.3`.
+- [x] `Projet_Jeu_de_la_vie` et `life-arena` publiés sur GitHub.
 
 **Critère de sortie :** les tests serveur passent, le design est validé, le
-dépôt est publiable.
+dépôt est publiable. **M0 est terminé.**
 
 ## M1 — Tranche verticale solo (2–3 semaines)
 
@@ -134,6 +136,5 @@ et une release GitHub contient le client desktop.
 ## Prochaines actions immédiates
 
 1. Relire le game design et ajuster les chiffres au playtest.
-2. Pousser le moteur (3 commits) et créer le tag `engine-v1.0.0`.
-3. Bumper le submodule sur ce tag et publier `life-arena`.
-4. Implémenter la boucle de salle M1 et le premier bot.
+2. Implémenter la boucle de salle M1 et le premier bot.
+3. Brancher le client desktop pygame sur le serveur local.

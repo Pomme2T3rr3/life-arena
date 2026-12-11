@@ -318,7 +318,7 @@ jobs:
 
 - `main` protégée : PR + CI verte obligatoires.
 - Release : tag `v0.x.y` → zip desktop + image GHCR + déploiement web.
-- Le submodule moteur est épinglé sur un tag (`engine-v1.0.0`) au moment de la
+- Le submodule moteur est épinglé sur un tag (`engine-v1.0.3`) au moment de la
   release ; les mises à jour du moteur passent par une PR dédiée.
 
 ## 9. Choix structurants et alternatives
