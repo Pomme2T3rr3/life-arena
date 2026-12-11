@@ -70,11 +70,26 @@ python -m unittest discover -s server/tests -v
 Le pont ctypes cherche `engine/bin/liblife.{dll,so,dylib}`. En développement, on
 peut pointer vers une autre compilation avec `LIFE_LIB=/chemin/liblife.so`.
 
+## Jouer au prototype M1
+
+Une fois le moteur compilé et pygame installé :
+
+```powershell
+python clients/desktop/main.py
+```
+
+Un joueur humain affronte 3 bots en mode Arcade. Contrôles : ZQSD/WASD, souris
+pour viser, clic gauche pour tirer, clic droit pour construire, `1`/`2`/`3`
+pour choisir bloc/eater/graine, `C` pour la caméra, `P` pour pause, `R` pour
+recommencer. Voir `clients/desktop/README.md`.
+
 ## Documentation
 
 - [Game design](docs/GAME_DESIGN.md) — boucle de jeu, modes, chiffres, feel.
 - [Architecture](docs/ARCHITECTURE.md) — serveur, clients, réseau, déploiement.
 - [Protocole](docs/PROTOCOL.md) — messages binaires et snapshots.
+- [Steam, web et rémunération](docs/STEAM_WEB.md) — distribution, monétisation,
+  fiscalité, RGPD, checklist de lancement.
 - [Roadmap](docs/ROADMAP.md) — jalons M0 à M5 et critères de sortie.
 
 ## État
@@ -82,7 +97,7 @@ peut pointer vers une autre compilation avec `LIFE_LIB=/chemin/liblife.so`.
 | Jalon | Contenu | Statut |
 |---|---|---|
 | M0 | Design, dépôt, protocole, pont moteur | **terminé** |
-| M1 | Prototype solo desktop vs bots | prochain |
+| M1 | Prototype solo desktop vs bots | **prototype jouable** |
 | M2 | Multijoueur LAN + mode Purist | à venir |
 | M3 | En ligne 10 joueurs, lobby, équipes | à venir |
 | M4 | Client web et mobile | à venir |

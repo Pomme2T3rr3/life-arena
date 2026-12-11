@@ -24,19 +24,20 @@
 **Critère de sortie :** les tests serveur passent, le design est validé, le
 dépôt est publiable. **M0 est terminé.**
 
-## M1 — Tranche verticale solo (2–3 semaines)
+## M1 — Tranche verticale solo (en cours — prototype jouable)
 
 **Objectif :** prouver que le jeu est amusant, sans réseau.
 
-- Boucle serveur locale : une arène, un joueur, 3 bots.
-- Mode Arcade uniquement.
-- Déplacement, tir de gliders, collisions, dégâts, respawn.
-- 3 constructions : bloc, eater, graine.
-- 1 power-up : Overclock.
-- Client desktop pygame : rendu Life, caméra au choix (suivi ou vue
+- [x] Boucle serveur locale : une arène, un joueur, 3 bots.
+- [x] Mode Arcade uniquement.
+- [x] Déplacement, tir de gliders, collisions, dégâts, respawn.
+- [x] 3 constructions : bloc, eater, graine.
+- [ ] 1 power-up : Overclock.
+- [x] Client desktop pygame : rendu Life, caméra au choix (suivi ou vue
   d'ensemble), HUD, kill feed.
-- Tutoriel minimal et écran de fin.
-- Tests : simulation déterministe, collisions, manche complète.
+- [x] Écran de fin et overlay d'aide.
+- [ ] Tutoriel minimal complet.
+- [x] Tests : simulation déterministe, collisions, manche complète.
 
 **Critère de sortie :** une manche de 5 minutes contre 3 bots donne envie d'être
 relancée. 60 fps sur une machine modeste.
@@ -99,6 +100,11 @@ sur un laptop et un téléphone récent.
 - Sudden death et anneau d'entropie.
 - Écran de résultats, replay simple (seed + inputs).
 - Réglages : volume, couleurs, remapping, accessibilité.
+- Page Steam : trailer, captures, questionnaire d'âge.
+- Version Steam premium : achievements, cloud saves, mode hors ligne.
+- Démo web publique : une arène, file d'attente, plafond de coût serveur.
+- Conformité : EULA, confidentialité, cookies, modération, licences assets.
+- Monétisation validée : pas de pay-to-win, cosmétiques uniquement si activés.
 - Bundle desktop signé, image Docker GHCR, page web.
 - CI/CD release, documentation joueur.
 
